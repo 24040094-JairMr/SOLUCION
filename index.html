@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Solución Hídrica Sustentable</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --water-deep: #0a2540;
+      --water-mid: #1a4a7a;
+      --water-light: #2d9cdb;
+      --water-bright: #56ccf2;
+      --water-foam: #a8e6f0;
+      --accent: #f0a500;
+      --white: #f7fbff;
+      --card-bg: rgba(255,255,255,0.06);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      font-family: 'DM Sans', sans-serif;
+      background: var(--water-deep);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* === ANIMATED WATER BACKGROUND === */
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .bg-layer::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 20% 30%, rgba(45,156,219,0.25) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 80% at 80% 70%, rgba(86,204,242,0.15) 0%, transparent 60%),
+        linear-gradient(170deg, #0a2540 0%, #0d3260 40%, #0a2540 100%);
+    }
+
+    .wave {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 200%;
+      height: 160px;
+      opacity: 0.12;
+      animation: waveMove 10s linear infinite;
+    }
+    .wave:nth-child(2) { animation-duration: 14s; animation-direction: reverse; opacity: 0.07; bottom: 20px; }
+    .wave:nth-child(3) { animation-duration: 18s; opacity: 0.05; bottom: 40px; }
+
+    @keyframes waveMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .bubble {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(86,204,242,0.08);
+      border: 1px solid rgba(86,204,242,0.15);
+      animation: rise var(--dur, 12s) ease-in infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes rise {
+      0% { transform: translateY(110vh) scale(0.4); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 0.5; }
+      100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+    }
+
+    /* === LAYOUT === */
+    .page {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 60px 24px 80px;
+    }
+
+    /* === HEADER === */
+    header {
+      text-align: center;
+      margin-bottom: 70px;
+      animation: fadeDown 0.9s ease both;
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--water-bright);
+      border: 1px solid rgba(86,204,242,0.35);
+      padding: 6px 18px;
+      border-radius: 100px;
+      margin-bottom: 24px;
+      backdrop-filter: blur(4px);
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.6rem, 6vw, 5rem);
+      font-weight: 900;
+      line-height: 1.1;
+      color: var(--white);
+      text-shadow: 0 0 60px rgba(86,204,242,0.3);
+    }
+
+    h1 span {
+      display: block;
+      background: linear-gradient(90deg, var(--water-bright), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      margin-top: 16px;
+      font-size: 1rem;
+      font-weight: 300;
+      color: rgba(167,220,240,0.7);
+      letter-spacing: 0.05em;
+    }
+
+    .divider {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--water-bright), var(--accent));
+      border-radius: 2px;
+      margin: 22px auto 0;
+    }
+
+    /* === CARDS GRID === */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px;
+      width: 100%;
+      max-width: 1000px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid rgba(86,204,242,0.12);
+      border-radius: 20px;
+      padding: 36px 30px 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      backdrop-filter: blur(14px);
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+      animation: fadeUp 0.7s ease both;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:nth-child(1) { animation-delay: 0.15s; }
+    .card:nth-child(2) { animation-delay: 0.3s; }
+    .card:nth-child(3) { animation-delay: 0.45s; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--water-light), var(--water-bright));
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(86,204,242,0.35);
+      box-shadow: 0 24px 60px rgba(0,0,0,0.35), 0 0 40px rgba(45,156,219,0.12);
+    }
+
+    .card:hover::before { opacity: 1; }
+
+    .card-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: rgba(45,156,219,0.15);
+      border: 1px solid rgba(86,204,242,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 22px;
+      font-size: 1.6rem;
+    }
+
+    .card-type {
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--water-bright);
+      margin-bottom: 8px;
+    }
+
+    .card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+
+    .card-desc {
+      font-size: 0.875rem;
+      font-weight: 300;
+      color: rgba(167,220,240,0.65);
+      line-height: 1.65;
+      flex: 1;
+      margin-bottom: 28px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 10px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--water-light), var(--water-bright));
+      color: var(--water-deep);
+    }
+
+    .btn-primary:hover {
+      transform: scale(1.04);
+      box-shadow: 0 8px 24px rgba(45,156,219,0.4);
+    }
+
+    .btn svg {
+      width: 16px; height: 16px;
+      transition: transform 0.2s;
+    }
+    .btn:hover svg { transform: translateX(3px); }
+
+    /* === FOOTER === */
+    footer {
+      margin-top: 72px;
+      text-align: center;
+      font-size: 0.78rem;
+      color: rgba(167,220,240,0.35);
+      letter-spacing: 0.05em;
+      animation: fadeUp 1s ease 0.6s both;
+    }
+
+    footer span { color: rgba(86,204,242,0.5); }
+  </style>
+</head>
+<body>
+
+<!-- Animated background -->
+<div class="bg-layer">
+  <svg class="wave" viewBox="0 0 1440 160" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path fill="rgba(86,204,242,1)" d="M0,80 C360,140 720,20 1080,80 C1260,110 1350,60 1440,80 L1440,160 L0,160Z"/>
+    <path fill="rgba(86,204,242,1)" d="M1440,80 C1080,140 720,20 360,80 C180,110 90,60 0,80 L0,160 L1440,160Z"/>
+  </svg>
+  <svg class="wave" viewBox="0 0 1440 160" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path fill="rgba(45,156,219,1)" d="M0,60 C400,120 800,10 1200,70 C1320,95 1380,50 1440,60 L1440,160 L0,160Z"/>
+    <path fill="rgba(45,156,219,1)" d="M1440,60 C1040,120 640,10 240,70 C120,95 60,50 0,60 L0,160 L1440,160Z"/>
+  </svg>
+  <svg class="wave" viewBox="0 0 1440 160" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path fill="rgba(26,74,122,1)" d="M0,40 C480,100 960,0 1440,50 L1440,160 L0,160Z"/>
+  </svg>
+
+  <!-- Bubbles -->
+  <div class="bubble" style="width:18px;height:18px;left:8%;--dur:13s;--delay:0s"></div>
+  <div class="bubble" style="width:30px;height:30px;left:22%;--dur:17s;--delay:3s"></div>
+  <div class="bubble" style="width:12px;height:12px;left:40%;--dur:11s;--delay:1.5s"></div>
+  <div class="bubble" style="width:24px;height:24px;left:60%;--dur:15s;--delay:5s"></div>
+  <div class="bubble" style="width:10px;height:10px;left:75%;--dur:9s;--delay:2s"></div>
+  <div class="bubble" style="width:20px;height:20px;left:90%;--dur:19s;--delay:7s"></div>
+  <div class="bubble" style="width:14px;height:14px;left:50%;--dur:12s;--delay:4s"></div>
+</div>
+
+<!-- Main content -->
+<div class="page">
+  <header>
+    <div class="badge">💧 Proyecto Integrador</div>
+    <h1>
+      Bienvenido
+      <span>Solución Hídrica Sustentable</span>
+    </h1>
+    <p class="subtitle">Explora los materiales del proyecto a continuación</p>
+    <div class="divider"></div>
+  </header>
+
+  <div class="cards">
+
+    <!-- Card 1: Tríptico -->
+    <div class="card">
+      <div class="card-icon">📄</div>
+      <div class="card-type">Material Impreso</div>
+      <h2 class="card-title">Tríptico</h2>
+      <p class="card-desc">Resumen visual e informativo del proyecto en formato tríptico. Ideal para una lectura rápida y completa sobre la propuesta de solución hídrica.</p>
+      <a class="btn btn-primary" href="https://drive.google.com/file/d/1qRFEEed0g7Rh4cFvfP5MlzNUlQx8j0sh/view?usp=sharing" target="_blank">
+        Ver Tríptico
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+        </svg>
+      </a>
+    </div>
+
+    <!-- Card 2: Documento -->
+    <div class="card">
+      <div class="card-icon">📝</div>
+      <div class="card-type">Documento Formal</div>
+      <h2 class="card-title">Documento</h2>
+      <p class="card-desc">Formato oficial del proyecto integrador con toda la información técnica, metodológica y de desarrollo del análisis sobre la solución hídrica.</p>
+      <a class="btn btn-primary" href="https://drive.google.com/file/d/16gOjim1rpnbWudnltsOucZIJeoMbFAiI/view?usp=sharing" target="_blank">
+        Ver Documento
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+        </svg>
+      </a>
+    </div>
+
+    <!-- Card 3: Presentación -->
+    <div class="card">
+      <div class="card-icon">🎞️</div>
+      <div class="card-type">Presentación Interactiva</div>
+      <h2 class="card-title">Presentación</h2>
+      <p class="card-desc">Presentación dinámica del proyecto en Prezi. Una experiencia visual y narrativa completa para comunicar los hallazgos y propuestas del equipo.</p>
+      <a class="btn btn-primary" href="https://prezi.com/view/ou79lzJU973UQO3hxYRY/?referral_token=S0_FLmlnB3FN" target="_blank">
+        Ver Presentación
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+        </svg>
+      </a>
+    </div>
+
+  </div>
+
+  <footer>
+    Proyecto Integrador &nbsp;·&nbsp; <span>Solución Hídrica Sustentable</span>
+  </footer>
+</div>
+
+</body>
+</html>
